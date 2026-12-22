@@ -20,7 +20,7 @@ final class Phase7NowPlayingAndMicSourceTests: XCTestCase {
         XCTAssertEqual(MicrophoneSource.phone.rawValue, 2)
 
         XCTAssertEqual(MicrophoneSource.followAudioOutput.title, "Follow Audio Output")
-        XCTAssertEqual(MicrophoneSource.ipad.title, "iPad Microphone")
+        XCTAssertEqual(MicrophoneSource.ipad.title, "Receiver Microphone")
         XCTAssertEqual(MicrophoneSource.phone.title, "Phone / Car BT Mic")
     }
 

@@ -109,7 +109,7 @@ final class Phase4AudioAndMicTests: XCTestCase {
     func testAudioOutputTargetPhoneOmitsMediaAndSpeechSinksButKeepsSystemSink() {
         XCTAssertTrue(AudioOutputTarget.ipad.isAudioSinkEnabled)
         XCTAssertFalse(AudioOutputTarget.phone.isAudioSinkEnabled)
-        XCTAssertEqual(AudioOutputTarget.ipad.title, "iPad (Speaker / iPad BT)")
+        XCTAssertEqual(AudioOutputTarget.ipad.title, "Receiver (Speaker / Receiver BT)")
         XCTAssertEqual(AudioOutputTarget.phone.title, "Phone (Original Device)")
 
         XCTAssertTrue(AudioSinkAnnouncementPolicy.announcesMediaAndSpeech(sinkEnabled: true))

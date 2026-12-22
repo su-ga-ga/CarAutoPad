@@ -79,7 +79,7 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(VideoFitMode.contain.title, "适应（保留黑边）")
         XCTAssertEqual(ConnectionIssue.wifiRadioOff.title, "搜索失败：未连接 Wi-Fi / 手机热点")
         XCTAssertEqual(DebugLogCategory.connectionHandshake.title, "连接、握手与生命周期")
-        XCTAssertEqual(MicrophoneSource.ipad.title, "iPad 麦克风")
+        XCTAssertEqual(MicrophoneSource.ipad.title, "接收设备麦克风")
 
         L10n.testOverrideLanguage = .traditionalChinese
         XCTAssertEqual(L10n.current, .traditionalChinese)
@@ -102,7 +102,7 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(L10n.systemDefaultLanguageTitle, "시스템 기본값")
         XCTAssertEqual(AppLanguage.system.title, "시스템 기본값")
         XCTAssertEqual(ProjectionSettings.driverPositionTitle, "좌핸들 (LHD)")
-        XCTAssertEqual(MicrophoneSource.ipad.title, "iPad 마이크")
+        XCTAssertEqual(MicrophoneSource.ipad.title, "수신 기기 마이크")
         XCTAssertEqual(NightModeSetting.twilight.shortTitle, "일출/일몰")
 
         L10n.testOverrideLanguage = .tamil
@@ -111,7 +111,7 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(L10n.systemDefaultLanguageTitle, "கணினி இயல்புநிலை")
         XCTAssertEqual(AppLanguage.system.title, "கணினி இயல்புநிலை")
         XCTAssertEqual(ProjectionSettings.driverPositionTitle, "இடதுபுற ஸ்டியரிங் (LHD)")
-        XCTAssertEqual(MicrophoneSource.ipad.title, "iPad ஒலிவாங்கி")
+        XCTAssertEqual(MicrophoneSource.ipad.title, "பெறுநர் ஒலிவாங்கி")
         XCTAssertEqual(NightModeSetting.twilight.shortTitle, "அந்தி")
         XCTAssertEqual(MotionBlurMode.light.shortTitle, "குறைவு")
 
