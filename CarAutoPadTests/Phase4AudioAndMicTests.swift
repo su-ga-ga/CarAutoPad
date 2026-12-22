@@ -161,7 +161,7 @@ final class Phase4AudioAndMicTests: XCTestCase {
         XCTAssertTrue(ProjectionSettings.isSystemChannelEnabled)
         XCTAssertEqual(ProjectionSettings.navigationDuckingAmount, 0.70, accuracy: 0.001)
 
-        XCTAssertEqual(ProjectionSettings.audioChannelsSummaryText, "iPad (100%/100%/100% • Duck -70%)")
+        XCTAssertEqual(ProjectionSettings.audioChannelsSummaryText, "Receiver (100%/100%/100% • Duck -70%)")
 
         ProjectionSettings.audioOutputTarget = .phone
         XCTAssertEqual(ProjectionSettings.audioChannelsSummaryText, "Phone (Original Device)")
@@ -556,6 +556,6 @@ final class Phase4AudioAndMicTests: XCTestCase {
         XCTAssertEqual(ProjectionSettings.mediaVolume, 1.5, accuracy: 0.001)
         XCTAssertEqual(ProjectionSettings.navigationVolume, 1.35, accuracy: 0.001)
         XCTAssertEqual(ProjectionSettings.phoneSystemVolume, 1.25, accuracy: 0.001)
-        XCTAssertEqual(ProjectionSettings.audioChannelsSummaryText, "iPad (150%/135%/125% • Duck -70%)")
+        XCTAssertEqual(ProjectionSettings.audioChannelsSummaryText, "Receiver (150%/135%/125% • Duck -70%)")
     }
 }
