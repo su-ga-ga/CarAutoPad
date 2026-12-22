@@ -116,6 +116,10 @@ public enum NegotiatedResolutionPolicy {
 
         if longSide <= 800 && shortSide <= 480 {
             return .r800x480
+        } else if longSide <= 1400 && shortSide <= 800 {
+            // iPhone SE (2nd generation) panel is 1334x750; cap auto mode at
+            // 720p to limit bandwidth, decoder load, heat, and battery use.
+            return .r1280x720
         } else if shortSide > 720 || wide > 1280 {
             return .r1920x1080
         } else {

@@ -296,7 +296,7 @@ class ConnectionManager {
 
     func requestLocationPermissionIfNeeded() {
         guard ProjectionSettings.gpsSource == .ipad else { return }
-        guard ProjectionSettings.supportsCellularIpad() else { return }
+        guard ProjectionSettings.supportsReceiverGps() else { return }
         locationCapture.requestPermissionIfNeeded()
     }
 

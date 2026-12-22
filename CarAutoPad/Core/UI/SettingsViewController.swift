@@ -497,7 +497,7 @@ final class SettingsViewController: UIViewController, UITableViewDataSource, UIT
             return cell
 
         case 1:
-            if ProjectionSettings.supportsCellularIpad() {
+            if ProjectionSettings.supportsReceiverGps() {
                 let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
                 cell.textLabel?.text = L10n.gpsSourceRow
                 let seg = UISegmentedControl(items: [L10n.gpsPhoneShort, L10n.gpsIpadShort])

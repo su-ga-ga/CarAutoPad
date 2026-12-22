@@ -49,9 +49,9 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>CarAutoPad needs microphone access for Android Auto voice input.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>CarAutoPad needs location access when using iPad GPS for Android Auto navigation.</string>
+	<string>CarAutoPad needs location access when using receiver GPS for Android Auto navigation.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>CarAutoPad needs location access when using iPad GPS for Android Auto navigation.</string>
+	<string>CarAutoPad needs location access when using receiver GPS for Android Auto navigation.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_aap._tcp</string>

@@ -642,4 +642,30 @@ final class Phase1ScreenAndFramingTests: XCTestCase {
         let isHevcFromHevcSPS = H264VideoRendererView.detectHevc(from: [hevcSPS], preference: .h264)
         XCTAssertTrue(isHevcFromHevcSPS, "HEVC SPS (0x42 0x01) must be detected as HEVC")
     }
+
+    func testIPhoneSE2ProfileUses720p240DpiAndNearZeroMargins() {
+        let prevOrientation = ProjectionSettings.orientation
+        defer {
+            ProjectionSettings.orientation = prevOrientation
+            HeadUnitScreenConfig.shared.initScreen(width: 1920, height: 1080, requestedResolution: .r1920x1080)
+        }
+
+        ProjectionSettings.orientation = .landscape
+        XCTAssertEqual(
+            NegotiatedResolutionPolicy.autoLadder(panelW: 1334, panelH: 750, fitMode: .fillMargin),
+            .r1280x720
+        )
+        XCTAssertEqual(
+            AnnouncedDensityPolicy.recommendedDpi(activeW: 1280, activeH: 720, panelW: 1334, panelH: 750),
+            240
+        )
+
+        let config = HeadUnitScreenConfig.shared
+        config.clearCustomNegotiatedResolution()
+        config.initScreen(width: 1334, height: 750, scale: 2.0, fitMode: .fillMargin, requestedResolution: .auto)
+        XCTAssertEqual(config.negotiatedResolutionType, ._1280x720)
+        XCTAssertEqual(config.getMargins().widthMargin, 0)
+        XCTAssertEqual(config.getMargins().heightMargin, 0)
+        XCTAssertEqual(config.announcedDensity, 240)
+    }
 }

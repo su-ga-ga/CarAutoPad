@@ -288,13 +288,13 @@ public enum L10n {
         tr(en: "Phone GPS", zhHans: "手机 GPS", zhHant: "手機 GPS", ja: "スマホ GPS", ms: "GPS Telefon", ko: "휴대폰 GPS", ta: "தொலைபேசி GPS")
     }
     public static var gpsIpad: String {
-        tr(en: "iPad GPS", zhHans: "iPad GPS", zhHant: "iPad GPS", ja: "iPad GPS", ms: "GPS iPad", ko: "iPad GPS", ta: "iPad GPS")
+        tr(en: "Receiver GPS", zhHans: "Receiver GPS", zhHant: "Receiver GPS", ja: "受信機 GPS", ms: "GPS Penerima", ko: "Receiver GPS", ta: "Receiver GPS")
     }
     public static var gpsPhoneShort: String {
         tr(en: "Phone", zhHans: "手机", zhHant: "手機", ja: "スマホ", ms: "Telefon", ko: "휴대폰", ta: "தொலைபேசி")
     }
     public static var gpsIpadShort: String {
-        tr(en: "iPad", zhHans: "iPad", zhHant: "iPad", ja: "iPad", ms: "iPad", ko: "iPad", ta: "iPad")
+        tr(en: "Receiver", zhHans: "接收设备", zhHant: "接收裝置", ja: "この端末", ms: "Penerima", ko: "수신 기기", ta: "பெறுநர்")
     }
 
     public static var orientationLandscape: String {
@@ -396,13 +396,13 @@ public enum L10n {
 
     public static var audioTargetIpad: String {
         tr(
-            en: "iPad (Speaker / iPad BT)",
-            zhHans: "iPad（扬声器 / iPad 蓝牙）",
-            zhHant: "iPad（揚聲器 / iPad 藍牙）",
-            ja: "iPad（スピーカー / iPad BT）",
-            ms: "iPad (Pembesar Suara / BT iPad)",
-            ko: "iPad (스피커 / iPad 블루투스)",
-            ta: "iPad (ஒலிபெருக்கி / iPad BT)"
+            en: "Receiver (Speaker / Receiver BT)",
+            zhHans: "接收设备（扬声器 / 蓝牙）",
+            zhHant: "接收裝置（揚聲器 / 藍牙）",
+            ja: "この端末（スピーカー / BT）",
+            ms: "Penerima (Pembesar Suara / BT)",
+            ko: "수신 기기 (스피커 / 블루투스)",
+            ta: "பெறுநர் (ஒலிபெருக்கி / BT)"
         )
     }
     public static var audioTargetPhone: String {
@@ -417,13 +417,13 @@ public enum L10n {
         )
     }
     public static var audioTargetIpadSegment: String {
-        tr(en: "iPad", zhHans: "iPad", zhHant: "iPad", ja: "iPad", ms: "iPad", ko: "iPad", ta: "iPad")
+        tr(en: "Receiver", zhHans: "接收设备", zhHant: "接收裝置", ja: "この端末", ms: "Penerima", ko: "수신 기기", ta: "பெறுநர்")
     }
     public static var audioTargetPhoneSegment: String {
         tr(en: "Phone", zhHans: "手机", zhHant: "手機", ja: "スマホ", ms: "Telefon", ko: "휴대폰", ta: "தொலைபேசி")
     }
     public static var audioOutIpadShort: String {
-        tr(en: "iPad (Speaker / BT)", zhHans: "iPad（扬声器/蓝牙）", zhHant: "iPad（揚聲器/藍牙）", ja: "iPad（スピーカー/BT）", ms: "iPad (Speaker / BT)", ko: "iPad (스피커/BT)", ta: "iPad (ஒலி/BT)")
+        tr(en: "Receiver (Speaker / BT)", zhHans: "iPad（扬声器/蓝牙）", zhHant: "iPad（揚聲器/藍牙）", ja: "この端末（スピーカー/BT）", ms: "iPad (Speaker / BT)", ko: "iPad (스피커/BT)", ta: "iPad (ஒலி/BT)")
     }
     public static var audioOutPhoneShort: String {
         tr(en: "Phone (Car BT)", zhHans: "手机（车载蓝牙）", zhHant: "手機（車載藍牙）", ja: "スマホ（車載BT）", ms: "Telefon (BT Kereta)", ko: "휴대폰 (차량 BT)", ta: "தொலைபேசி (கார் BT)")
@@ -442,13 +442,13 @@ public enum L10n {
     }
     public static var micIpad: String {
         tr(
-            en: "iPad Microphone",
-            zhHans: "iPad 麦克风",
-            zhHant: "iPad 麥克風",
-            ja: "iPad マイク",
-            ms: "Mikrofon iPad",
-            ko: "iPad 마이크",
-            ta: "iPad ஒலிவாங்கி"
+            en: "Receiver Microphone",
+            zhHans: "接收设备麦克风",
+            zhHant: "接收裝置麥克風",
+            ja: "この端末のマイク",
+            ms: "Mikrofon Penerima",
+            ko: "수신 기기 마이크",
+            ta: "பெறுநர் ஒலிவாங்கி"
         )
     }
     public static var micPhone: String {
@@ -466,7 +466,7 @@ public enum L10n {
         tr(en: "Follow", zhHans: "跟随", zhHant: "跟隨", ja: "連動", ms: "Ikut", ko: "연동", ta: "தொடர்")
     }
     public static var micIpadSegment: String {
-        tr(en: "iPad", zhHans: "iPad", zhHant: "iPad", ja: "iPad", ms: "iPad", ko: "iPad", ta: "iPad")
+        tr(en: "Receiver", zhHans: "接收设备", zhHant: "接收裝置", ja: "この端末", ms: "Penerima", ko: "수신 기기", ta: "பெறுநர்")
     }
     public static var micPhoneSegment: String {
         tr(en: "Phone", zhHans: "手机", zhHant: "手機", ja: "スマホ", ms: "Telefon", ko: "휴대폰", ta: "தொலைபேசி")
@@ -623,16 +623,16 @@ public enum L10n {
                 ta: "குறைப்பு -\(duckPct)%"
             )
         }
-        return "iPad (\(mPct)/\(nPct)/\(sPct) • \(duckStr))"
+        return "Receiver (\(mPct)/\(nPct)/\(sPct) • \(duckStr))"
     }
 
     // MARK: - Resolution & Fit Mode
     public static var resolutionAutoTitle: String {
         tr(
-            en: "Auto (Native iPad)",
+            en: "Auto (Native Display)",
             zhHans: "自动（适配 iPad 原生）",
             zhHant: "自動（iPad 原生解析度）",
-            ja: "自動（iPad ネイティブ）",
+            ja: "自動（端末に合わせる）",
             ms: "Auto (Asli iPad)",
             ko: "자동 (iPad 기본 해상도)",
             ta: "தானியங்கி (iPad இயல்பு)"
@@ -2405,10 +2405,10 @@ public enum L10n {
     }
     public static var smartGpsFooter: String {
         tr(
-            en: "Cellular iPad models can enable \"iPad GPS\" to pass device location to Android Auto.",
+            en: "iPhone and cellular iPad models can enable \"Receiver GPS\" to pass device location to Android Auto.",
             zhHans: "若您的 iPad 为蜂窝网络版，可开启「优先 iPad GPS」将本机定位透传给 Android Auto",
             zhHant: "若 iPad 為行動網路版，可開啟「優先 iPad GPS」將本機定位透傳給 Android Auto",
-            ja: "セルラー版 iPad では「iPad GPS 優先」を有効にして現在地を Android Auto に送信できます",
+            ja: "iPhoneやセルラー版 iPad では「受信機 GPS」を有効にして現在地を Android Auto に送信できます",
             ms: "Model iPad selular boleh mengaktifkan \"Utamakan GPS iPad\" untuk menghantar lokasi ke Android Auto",
             ko: "셀룰러 iPad에서는 'iPad GPS 우선'을 켜서 기기 위치를 Android Auto로 전달할 수 있습니다",
             ta: "செல்லுலார் iPad-இல் 'iPad GPS' இயக்கி இடத்தை Android Auto-க்கு அனுப்பலாம்"

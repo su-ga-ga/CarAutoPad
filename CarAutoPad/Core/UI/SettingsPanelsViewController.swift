@@ -1292,7 +1292,7 @@ final class SmartLanguagePanelViewController: UIViewController {
         nightFooterLabel.text = L10n.smartNightModeFooter
 
         gpsTitleLabel.text = L10n.gpsSourceRow
-        let supportsCellular = ProjectionSettings.supportsCellularIpad()
+        let supportsCellular = ProjectionSettings.supportsReceiverGps()
         gpsSegment.setTitle(supportsCellular ? L10n.gpsPhone : L10n.gpsPhoneOnlyWifiIpad, forSegmentAt: 0)
         gpsSegment.setTitle(L10n.gpsIpad, forSegmentAt: 1)
         gpsSegment.setEnabled(supportsCellular, forSegmentAt: 1)
@@ -1308,7 +1308,7 @@ final class SmartLanguagePanelViewController: UIViewController {
         if let idx = nightModes.firstIndex(of: ProjectionSettings.nightMode) {
             nightModeSegment.selectedSegmentIndex = idx
         }
-        let supportsCellular = ProjectionSettings.supportsCellularIpad()
+        let supportsCellular = ProjectionSettings.supportsReceiverGps()
         gpsSegment.setEnabled(supportsCellular, forSegmentAt: 1)
         gpsSegment.selectedSegmentIndex = (ProjectionSettings.gpsSource == .ipad && supportsCellular) ? 1 : 0
         languageValueLabel.text = L10n.current.title

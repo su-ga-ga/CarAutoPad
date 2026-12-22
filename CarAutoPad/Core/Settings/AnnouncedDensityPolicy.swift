@@ -44,6 +44,12 @@ public enum AnnouncedDensityPolicy {
         let ph = panelH ?? Int((min(screenBounds.width, screenBounds.height) * UIScreen.main.nativeScale).rounded())
         let family = HeadUnitScreenConfig.detectModelFamily(panelW: pw, panelH: ph)
 
+        // iPhone SE (2nd generation): 1334x750 panel with a 1280x720 stream.
+        // 240 DPI gives an approximately 853x480 dp Android Auto canvas.
+        if max(pw, ph) == 1334 && min(pw, ph) == 750 {
+            return 240
+        }
+
         let shortSide = min(activeW, activeH)
         let baseDpi: Int
         if shortSide >= 1400 {

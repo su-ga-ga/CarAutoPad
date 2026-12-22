@@ -111,13 +111,17 @@ final class ProjectionQuickMenuView: UIView {
         addSubview(popoverContainer)
         popoverContainer.addSubview(glassView)
 
+        let preferredWidth = popoverContainer.widthAnchor.constraint(equalToConstant: 356)
+        preferredWidth.priority = UILayoutPriority(999)
         NSLayoutConstraint.activate([
             backdropButton.topAnchor.constraint(equalTo: topAnchor),
             backdropButton.bottomAnchor.constraint(equalTo: bottomAnchor),
             backdropButton.leadingAnchor.constraint(equalTo: leadingAnchor),
             backdropButton.trailingAnchor.constraint(equalTo: trailingAnchor),
 
-            popoverContainer.widthAnchor.constraint(equalToConstant: 356),
+            preferredWidth,
+            popoverContainer.widthAnchor.constraint(lessThanOrEqualTo: safeAreaLayoutGuide.widthAnchor, constant: -32),
+            popoverContainer.heightAnchor.constraint(lessThanOrEqualTo: safeAreaLayoutGuide.heightAnchor, constant: -32),
             glassView.topAnchor.constraint(equalTo: popoverContainer.topAnchor),
             glassView.bottomAnchor.constraint(equalTo: popoverContainer.bottomAnchor),
             glassView.leadingAnchor.constraint(equalTo: popoverContainer.leadingAnchor),
@@ -129,13 +133,26 @@ final class ProjectionQuickMenuView: UIView {
         contentStack.axis = .vertical
         contentStack.spacing = 0
         contentStack.alignment = .fill
-        glassView.contentView.addSubview(contentStack)
+        let scrollView = UIScrollView()
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.alwaysBounceVertical = false
+        scrollView.showsVerticalScrollIndicator = false
+        glassView.contentView.addSubview(scrollView)
+        scrollView.addSubview(contentStack)
 
+        let preferredHeight = scrollView.heightAnchor.constraint(equalTo: contentStack.heightAnchor)
+        preferredHeight.priority = UILayoutPriority(999)
         NSLayoutConstraint.activate([
-            contentStack.topAnchor.constraint(equalTo: glassView.contentView.topAnchor),
-            contentStack.bottomAnchor.constraint(equalTo: glassView.contentView.bottomAnchor),
-            contentStack.leadingAnchor.constraint(equalTo: glassView.contentView.leadingAnchor),
-            contentStack.trailingAnchor.constraint(equalTo: glassView.contentView.trailingAnchor)
+            preferredHeight,
+            scrollView.topAnchor.constraint(equalTo: glassView.contentView.topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: glassView.contentView.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: glassView.contentView.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: glassView.contentView.trailingAnchor),
+            contentStack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
+            contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
+            contentStack.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
+            contentStack.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
+            contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
         ])
 
         // 1) Session Header

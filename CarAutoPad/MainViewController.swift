@@ -1016,8 +1016,12 @@ final class MainViewController: UIViewController {
         }
 
         let nav = UINavigationController(rootViewController: settingsVC)
-        nav.modalPresentationStyle = .formSheet
-        nav.preferredContentSize = CGSize(width: 680, height: 760)
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            nav.modalPresentationStyle = .fullScreen
+        } else {
+            nav.modalPresentationStyle = .formSheet
+            nav.preferredContentSize = CGSize(width: 680, height: 760)
+        }
         present(nav, animated: true)
     }
 

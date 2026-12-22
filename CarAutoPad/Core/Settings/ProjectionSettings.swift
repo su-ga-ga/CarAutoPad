@@ -230,7 +230,13 @@ public enum ProjectionSettings {
     private static let debugCategoriesKey = "projection-debug-log-categories"
     private static let hiddenDiagnosticsUnlockedKey = "projection-hidden-diagnostics-unlocked"
 
-    public static let defaultDpi = 160
+    public static var isPhoneReceiver: Bool {
+        UIDevice.current.userInterfaceIdiom == .phone
+    }
+
+    public static var defaultDpi: Int {
+        isPhoneReceiver ? 240 : 160
+    }
     public static let minDpi = 100
     public static let maxDpi = 320
 
@@ -239,7 +245,7 @@ public enum ProjectionSettings {
     public static var resolution: ResolutionPreset {
         get {
             if defaults.object(forKey: resolutionKey) == nil {
-                return .auto
+                return isPhoneReceiver ? .r1280x720 : .auto
             }
             let val = defaults.integer(forKey: resolutionKey)
             return ResolutionPreset(rawValue: val) ?? .auto
@@ -252,8 +258,11 @@ public enum ProjectionSettings {
 
     public static var fpsLimit: ProjectionFpsLimit {
         get {
+            guard defaults.object(forKey: fpsLimitKey) != nil else {
+                return isPhoneReceiver ? .fps30 : .fps60
+            }
             let val = defaults.integer(forKey: fpsLimitKey)
-            return ProjectionFpsLimit(rawValue: val) ?? .fps60
+            return ProjectionFpsLimit(rawValue: val) ?? (isPhoneReceiver ? .fps30 : .fps60)
         }
         set {
             defaults.set(newValue.rawValue, forKey: fpsLimitKey)
@@ -300,20 +309,22 @@ public enum ProjectionSettings {
         get {
             let value = defaults.integer(forKey: gpsSourceKey)
             let source = ProjectionGpsSource(rawValue: value) ?? .phone
-            if source == .ipad && !supportsCellularIpad() {
+            if source == .ipad && !supportsReceiverGps() {
                 return .phone
             }
             return source
         }
         set {
-            let source = (newValue == .ipad && !supportsCellularIpad()) ? ProjectionGpsSource.phone : newValue
+            let source = (newValue == .ipad && !supportsReceiverGps()) ? ProjectionGpsSource.phone : newValue
             defaults.set(source.rawValue, forKey: gpsSourceKey)
         }
     }
 
     public static var orientation: ProjectionOrientation {
         get {
-            guard defaults.object(forKey: orientationKey) != nil else { return .system }
+            guard defaults.object(forKey: orientationKey) != nil else {
+                return isPhoneReceiver ? .landscape : .system
+            }
             let value = defaults.integer(forKey: orientationKey)
             return ProjectionOrientation(rawValue: value) ?? .system
         }
@@ -472,7 +483,10 @@ public enum ProjectionSettings {
     }
 
     public static func resetToDefaults() {
-        orientation = .system
+        orientation = isPhoneReceiver ? .landscape : .system
+        resolution = isPhoneReceiver ? .r1280x720 : .auto
+        fpsLimit = isPhoneReceiver ? .fps30 : .fps60
+        gpsSource = .phone
         videoCodecPreference = .h264
         audioCodecPreference = .aac
         audioOutputTarget = .ipad
@@ -729,7 +743,8 @@ public enum ProjectionSettings {
         return [.auto, .r1280x720, .r1920x1080, .r2560x1440, .r3840x2160]
     }
 
-    public static func supportsCellularIpad() -> Bool {
+    public static func supportsReceiverGps() -> Bool {
+        if UIDevice.current.userInterfaceIdiom == .phone { return true }
         guard UIDevice.current.userInterfaceIdiom == .pad else { return false }
         if let cached = cachedCellularSupport {
             return cached
